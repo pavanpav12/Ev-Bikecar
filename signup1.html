@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly Electrical</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f4f9ff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  width:100%;
+  background:blueviolet;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:9999;
+}
+
+/* LOGO */
+.logo-area img{
+  height:50px;
+  width:auto;
+}
+
+/* MENU DESKTOP */
+.nav-menu{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+.nav-menu li a{
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+.nav-menu li a:hover{
+  background:#19376d;
+}
+
+/* DROPDOWN CLICK */
+.dropdown{
+  position:relative;
+}
+
+.dropdown-menu{
+  position:absolute;
+  top:42px;
+  left:0;
+  background:#0b2447;
+  width:160px;
+  border-radius:8px;
+  list-style:none;
+  padding:10px 0;
+  border:1px solid rgba(255,255,255,0.2);
+  display:none;
+}
+
+.dropdown.open .dropdown-menu{
+  display:block;
+}
+
+.dropdown-menu li a{
+  padding:12px 15px;
+  display:block;
+  font-size:15px;
+  color:white;
+}
+
+.dropdown-menu li a:hover{
+  background:#19376d;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:28px;
+  height:3px;
+  background:white;
+  border-radius:4px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+  .hamburger{
+    display:flex;
+  }
+
+  .nav-menu{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    width:260px;
+    height:calc(100vh - 70px);   /* FIXED HEIGHT */
+    background:#0b2447;
+    flex-direction:column;
+    transition:0.3s;
+    overflow-y:scroll;           /* ENABLE SCROLL */
+    padding-top:15px;
+    padding-bottom:40px;
+  }
+
+  .nav-menu.active{
+    right:0;
+  }
+
+  .nav-menu li{
+    width:100%;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-menu li a{
+    display:block;
+    width:100%;
+    padding:15px 8px;
+    font-size:18px;
+  }
+
+  /* Mobile dropdown */
+  .dropdown-menu{
+    position:relative;
+    top:0;
+    width:100%;
+    border-radius:0;
+    background:#19376d;
+    display:none;
+  }
+
+  .dropdown.open .dropdown-menu{
+    display:block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+
+  <div class="logo-area">
+    <img src="Screenshot (7) (1) (1).webp" alt="Logo">
+  </div>
+
+  <ul class="nav-menu" id="navMenu">
+
+    <!-- CLICK DROPDOWN -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-btn">Home ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="index.html">Home 1</a></li>
+        <li><a href="Home2.html">Home 2</a></li>
+      </ul>
+    </li>
+
+     <li><a href="buy a car.html">Buy a Car</a></li>
+  <li><a href="carrier.html">Careers</a></li>
+  <li><a href="manufacuring.html">Manufacturing</a></li>
+  <li><a href="charging.html">Charging</a></li>
+  <li><a href="support.html">Support</a></li>
+  <li><a href="contact1.html">Contact</a></li>
+  <li><a href="signup1.html">Signup</a></li>
+
+  </ul>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</nav>
+
+<!-- ================= JS ================= -->
+
+<script>
+/* MOBILE MENU */
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", () => {
+  navMenu.classList.toggle("active");
+});
+
+/* CLICK DROPDOWN WORKING FOR DESKTOP + MOBILE */
+document.querySelectorAll(".dropdown-btn").forEach(btn => {
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    this.parentElement.classList.toggle("open");
+  });
+});
+</script>
+
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* BACKGROUND */
+body{
+  margin-top: 40px;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,191,255,0.28), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(0,220,255,0.22), transparent 60%),
+    linear-gradient(135deg,#dff5ff,#ffffff,#e0f7ff);
+}
+
+/* CARD */
+.signup-card{
+  width:100%;
+  max-width:460px;
+  background:rgba(255,255,255,0.65);
+  padding:35px;
+  border-radius:20px;
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.4);
+  box-shadow:0 12px 35px rgba(0,0,0,0.15);
+  animation:fadeIn .6s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(25px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.signup-card h2{
+  text-align:center;
+  font-size:30px;
+  color:#003b7a;
+  margin-bottom:8px;
+}
+
+.signup-card p{
+  text-align:center;
+  color:#555;
+  font-size:15px;
+  margin-bottom:25px;
+}
+
+/* INPUTS */
+.signup-card input,
+.signup-card select{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.2);
+  font-size:15px;
+  outline:none;
+  transition:.25s;
+}
+
+.signup-card input:focus,
+.signup-card select:focus{
+  border-color:#00bfff;
+  box-shadow:0 0 8px rgba(0,191,255,0.4);
+}
+
+/* LABEL */
+label{
+  font-size:14px;
+  font-weight:600;
+  color:#003b7a;
+  margin-bottom:5px;
+  display:block;
+}
+
+/* ERROR MESSAGE */
+.error{
+  color:red;
+  font-size:13px;
+  margin-top:-10px;
+  margin-bottom:10px;
+  display:none;
+}
+
+/* SIGNUP BUTTON */
+.signup-btn{
+  width:100%;
+  padding:14px;
+  background:#00bfff;
+  border:none;
+  color:white;
+  font-size:17px;
+  font-weight:600;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:10px;
+}
+
+.signup-btn:hover{
+  background:#009ac9;
+}
+
+/* LOGIN BUTTONS */
+.login-section{
+  margin-top:20px;
+  text-align:center;
+}
+
+.login-title{
+  font-size:14px;
+  margin-bottom:10px;
+  color:#333;
+  font-weight:600;
+}
+
+/* LOGIN WITH EMAIL BUTTON */
+.login-email{
+  width:100%;
+  padding:12px;
+  background:#004b8d;
+  color:white;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-bottom:12px;
+  transition:.3s;
+}
+
+.login-email:hover{
+  background:#003766;
+}
+
+/* GOOGLE LOGIN BUTTON */
+.login-google{
+  width:100%;
+  padding:12px;
+  background:white;
+  border:1px solid #ccc;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  transition:.3s;
+}
+
+.login-google:hover{
+  background:#f2f2f2;
+}
+
+.login-link{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.login-link a{
+  color:#007acc;
+  text-decoration:none;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-card">
+  <h2>Create Account</h2>
+  <p>Join Stackly EV and experience next-generation mobility.</p>
+
+  <!-- FULL NAME -->
+  <label>Full Name</label>
+  <input id="name" type="text" placeholder="Letters only">
+  <div id="nameErr" class="error">Name should contain letters only.</div>
+
+  <!-- EMAIL -->
+  <label>Email Address</label>
+  <input id="email" type="email" placeholder="Enter email">
+  <div id="emailErr" class="error">Enter a valid email address.</div>
+
+  <!-- PHONE -->
+  <label>Phone Number</label>
+  <input id="phone" type="tel" maxlength="10" placeholder="10-digit number">
+  <div id="phoneErr" class="error">Enter a valid 10-digit phone number.</div>
+
+  <!-- ADDRESS -->
+  <label>Address</label>
+  <input id="address" type="text" placeholder="House No, Street">
+  <div id="addrErr" class="error">Address cannot be empty.</div>
+
+  <label>City</label>
+  <input id="city" type="text" placeholder="City name">
+  <div id="cityErr" class="error">City cannot be empty.</div>
+
+  <label>State</label>
+  <input id="state" type="text" placeholder="State">
+  <div id="stateErr" class="error">State cannot be empty.</div>
+
+  <label>Pincode</label>
+  <input id="pincode" type="tel" maxlength="6" placeholder="6-digit pincode">
+  <div id="pinErr" class="error">Enter a valid 6-digit pincode.</div>
+
+  <label>Interested In</label>
+  <select id="evType">
+    <option value="">Select</option>
+    <option>EV Bike</option>
+    <option>EV Car</option>
+    <option>Both</option>
+  </select>
+  <div id="typeErr" class="error">Select an option.</div>
+
+  <!-- PASSWORDS -->
+  <label>Create Password</label>
+  <input id="pass" type="password" placeholder="Password">
+  <div id="passErr" class="error">Password cannot be empty.</div>
+
+  <label>Confirm Password</label>
+  <input id="cpass" type="password" placeholder="Re-enter password">
+  <div id="cpassErr" class="error">Passwords do not match.</div>
+
+  <!-- SIGNUP BUTTON -->
+  <button class="signup-btn" onclick="submitForm()">Signup</button>
+
+  <!-- LOGIN OPTIONS -->
+  <div class="login-section">
+    <p class="login-title">Or Login Using</p>
+
+    <!-- LOGIN WITH EMAIL -->
+    <button class="login-email" onclick="window.location.href='login.html'">
+      Login with Email
+    </button>
+
+    <!-- LOGIN WITH GOOGLE -->
+    <button class="login-google" onclick="window.location.href='login.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" width="20">
+      Login with Google
+    </button>
+  </div>
+
+  <div class="login-link">
+    Already have an account? <a href="login.html">Login</a>
+  </div>
+
+</div>
+
+<script>
+function submitForm(){
+  
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let city = document.getElementById("city").value.trim();
+  let state = document.getElementById("state").value.trim();
+  let pincode = document.getElementById("pincode").value.trim();
+  let evType = document.getElementById("evType").value;
+  let pass = document.getElementById("pass").value;
+  let cpass = document.getElementById("cpass").value;
+
+  let valid = true;
+
+  if(!/^[A-Za-z ]+$/.test(name)){
+    document.getElementById("nameErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("nameErr").style.display = "none";
+
+  if(!email.includes("@")){
+    document.getElementById("emailErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("emailErr").style.display = "none";
+
+  if(!/^[0-9]{10}$/.test(phone)){
+    document.getElementById("phoneErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("phoneErr").style.display = "none";
+
+  if(address === ""){
+    document.getElementById("addrErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("addrErr").style.display = "none";
+
+  if(city === ""){
+    document.getElementById("cityErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("cityErr").style.display = "none";
+
+  if(state === ""){
+    document.getElementById("stateErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("stateErr").style.display = "none";
+
+  if(!/^[0-9]{6}$/.test(pincode)){
+    document.getElementById("pinErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("pinErr").style.display = "none";
+
+  if(evType === ""){
+    document.getElementById("typeErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("typeErr").style.display = "none";
+
+  if(pass === ""){
+    document.getElementById("passErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("passErr").style.display = "none";
+
+  if(pass !== cpass || cpass === ""){
+    document.getElementById("cpassErr").style.display = "block";
+    valid = false;
+  } else document.getElementById("cpassErr").style.display = "none";
+
+  if(valid){
+    window.location.href = "404.html";
+  }
+}
+</script>
+
+</body>
+</html>

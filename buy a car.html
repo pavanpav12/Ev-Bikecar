@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly Electrical</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f4f9ff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  width:100%;
+  background:blueviolet;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:9999;
+}
+
+/* LOGO */
+.logo-area img{
+  height:50px;
+  width:auto;
+}
+
+/* MENU DESKTOP */
+.nav-menu{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+.nav-menu li a{
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+.nav-menu li a:hover{
+  background:#19376d;
+}
+
+/* DROPDOWN CLICK */
+.dropdown{
+  position:relative;
+}
+
+.dropdown-menu{
+  position:absolute;
+  top:42px;
+  left:0;
+  background:#0b2447;
+  width:160px;
+  border-radius:8px;
+  list-style:none;
+  padding:10px 0;
+  border:1px solid rgba(255,255,255,0.2);
+  display:none;
+}
+
+.dropdown.open .dropdown-menu{
+  display:block;
+}
+
+.dropdown-menu li a{
+  padding:12px 15px;
+  display:block;
+  font-size:15px;
+  color:white;
+}
+
+.dropdown-menu li a:hover{
+  background:#19376d;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:28px;
+  height:3px;
+  background:white;
+  border-radius:4px;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+  .hamburger{
+    display:flex;
+  }
+
+  .nav-menu{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    width:260px;
+    height:calc(100vh - 70px);   /* FIXED HEIGHT */
+    background:#0b2447;
+    flex-direction:column;
+    transition:0.3s;
+    overflow-y:scroll;           /* ENABLE SCROLL */
+    padding-top:15px;
+    padding-bottom:40px;
+  }
+
+  .nav-menu.active{
+    right:0;
+  }
+
+  .nav-menu li{
+    width:100%;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-menu li a{
+    display:block;
+    width:100%;
+    padding:15px 8px;
+    font-size:18px;
+  }
+
+  /* Mobile dropdown */
+  .dropdown-menu{
+    position:relative;
+    top:0;
+    width:100%;
+    border-radius:0;
+    background:#19376d;
+    display:none;
+  }
+
+  .dropdown.open .dropdown-menu{
+    display:block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+
+  <div class="logo-area">
+    <img src="Screenshot (7) (1) (1).webp" alt="Logo">
+  </div>
+
+  <ul class="nav-menu" id="navMenu">
+
+    <!-- CLICK DROPDOWN -->
+    <li class="dropdown">
+      <a href="#" class="dropdown-btn">Home ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="index.html">Home 1</a></li>
+        <li><a href="Home2.html">Home 2</a></li>
+      </ul>
+    </li>
+
+     <li><a href="buy a car.html">Buy a Car</a></li>
+  <li><a href="carrier.html">Careers</a></li>
+  <li><a href="manufacuring.html">Manufacturing</a></li>
+  <li><a href="charging.html">Charging</a></li>
+  <li><a href="support.html">Support</a></li>
+  <li><a href="contact1.html">Contact</a></li>
+  <li><a href="signup1.html">Signup</a></li>
+
+  </ul>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</nav>
+
+<!-- ================= JS ================= -->
+
+<script>
+/* MOBILE MENU */
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", () => {
+  navMenu.classList.toggle("active");
+});
+
+/* CLICK DROPDOWN WORKING FOR DESKTOP + MOBILE */
+document.querySelectorAll(".dropdown-btn").forEach(btn => {
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    this.parentElement.classList.toggle("open");
+  });
+});
+</script>
+</body>
+</html>
+
+
+<!-- ======================================= -->
+<!-- BEAUTIFUL ADVANCED BUY A CAR SECTION -->
+<!-- ======================================= -->
+
+<style>
+/* Advanced Section Background */
+.car-section-bg{
+  background:linear-gradient(135deg,#dff3ff,#f5faff,#ffffff);
+  padding-top:120px; /* space below navbar */
+  padding-bottom:80px;
+}
+
+/* Page Heading */
+.car-section-bg header{
+  text-align:center;
+  padding-bottom:20px;
+}
+
+.car-section-bg header h1{
+  font-size:46px;
+  color:#003b7a;
+  font-weight:700;
+}
+
+.car-section-bg header p{
+  font-size:18px;
+  color:#555;
+  opacity:0.9;
+}
+
+/* Car Grid */
+.car-container{
+  max-width:1200px;
+  margin:auto;
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:35px;
+}
+
+/* New Advanced Card */
+.car-box{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.07);
+  transition:0.35s;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.car-box:hover{
+  transform:translateY(-12px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* Image */
+.car-box img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:15px;
+}
+
+/* Titles */
+.car-box h3{
+  font-size:24px;
+  color:#003b7a;
+  margin-bottom:10px;
+}
+
+.car-info p{
+  font-size:15px;
+  margin-bottom:6px;
+  color:#333;
+  opacity:0.85;
+}
+
+/* Buy Button */
+.buy-advanced-btn{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  font-size:17px;
+  background:#00bfff;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.buy-advanced-btn:hover{
+  background:#009ed6;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .car-section-bg header h1{
+    font-size:32px;
+  }
+}
+</style>
+
+<section class="car-section-bg">
+
+  <header>
+    <h1>Buy Your Stackly EV Car</h1>
+    <p>Choose your next-generation electric car. Efficient • Powerful • Smart</p>
+  </header>
+
+  <div class="car-container">
+
+    <!-- CAR 1 -->
+    <div class="car-box">
+      <img src="evswift.webp" alt="">
+      <h3>Stackly EV Swift</h3>
+      <div class="car-info">
+        <p>🚗 Range: 320 KM</p>
+        <p>⚡ Fast Charging: 30 mins</p>
+        <p>🔋 Battery: 45 kWh</p>
+        <p>💰 Price: ₹ 8,49,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+    <!-- CAR 2 -->
+    <div class="car-box">
+      <img src="thubderxv.webp" alt="">
+      <h3>Stackly EV Thunder X</h3>
+      <div class="car-info">
+        <p>🚗 Range: 410 KM</p>
+        <p>⚡ Charging: 25 mins</p>
+        <p>🔋 Battery: 55 kWh</p>
+        <p>💰 Price: ₹ 11,25,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+    <!-- CAR 3 -->
+    <div class="car-box">
+      <img src="ultrapro.webp" alt="">
+      <h3>Stackly EV Ultra Pro</h3>
+      <div class="car-info">
+        <p>🚗 Range: 480 KM</p>
+        <p>⚡ Lightning Charge: 20 mins</p>
+        <p>🔋 Battery: 62 kWh</p>
+        <p>💰 Price: ₹ 14,70,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+    <!-- CAR 4 -->
+    <div class="car-box">
+      <img src="ev nova.webp" alt="">
+      <h3>Stackly EV Nova S</h3>
+      <div class="car-info">
+        <p>🚗 Range: 360 KM</p>
+        <p>⚡ Charging: 35 mins</p>
+        <p>🔋 Battery: 48 kWh</p>
+        <p>💰 Price: ₹ 9,95,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+    <!-- CAR 5 -->
+    <div class="car-box">
+      <img src="eco drive.webp" alt="">
+      <h3>Stackly EV MaxDrive</h3>
+      <div class="car-info">
+        <p>🚗 Range: 510 KM</p>
+        <p>⚡ SuperCharge: 18 mins</p>
+        <p>🔋 Battery: 70 kWh</p>
+        <p>💰 Price: ₹ 16,40,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+    <!-- CAR 6 -->
+    <div class="car-box">
+      <img src="starev.webp" alt="">
+      <h3>Stackly EV Star Edition</h3>
+      <div class="car-info">
+        <p>🚗 Range: 280 KM</p>
+        <p>⚡ Fast Charge: 40 mins</p>
+        <p>🔋 Battery: 40 kWh</p>
+        <p>💰 Price: ₹ 7,89,000</p>
+      </div>
+      <button class="buy-advanced-btn" onclick="window.location.href='404.html'">Buy Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER START ================= -->
+<style>
+
+/* CHANGE BACKGROUND COLOR HERE */
+footer{
+  background:blue;  /* <-- YOUR NEW BACKGROUND COLOR */
+  color:#fff;
+  padding:60px 8%;
+  margin-top:80px;
+}
+
+/* GRID */
+.footer-container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:40px;
+  align-items:flex-start;
+}
+
+/* LEFT SIDE */
+.footer-left img{
+  height:60px;
+  margin-bottom:10px;
+}
+.footer-left p{
+  opacity:0.8;
+  margin:8px 0 15px;
+  line-height:1.5;
+}
+
+/* SOCIAL ICONS WITH IMG */
+.social-icons{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+}
+
+.social-icons a{
+  height:40px;
+  width:40px;
+  border-radius:50%;
+  
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+  overflow:hidden;
+}
+
+.social-icons a:hover{
+  background:#00eaff;
+}
+
+.social-icons img{
+  height:22px;
+  width:22px;
+  object-fit:contain;
+}
+
+/* CENTER LINKS */
+.footer-links h3,
+.footer-contact h3{
+  margin-bottom:12px;
+  font-size:22px;
+}
+
+.footer-links a{
+  display:block;
+  text-decoration:none;
+  color:#cbd5e1;
+  margin:6px 0;
+  transition:.3s;
+}
+
+.footer-links a:hover{
+  color:#00eaff;
+}
+
+/* RIGHT CONTACT */
+.footer-contact p{
+  margin:6px 0;
+  opacity:.85;
+}
+
+/* SUBSCRIBE BAR */
+.subscribe-box{
+  margin-top:15px;
+  display:flex;
+}
+
+.subscribe-box input{
+  width:70%;
+  padding:10px;
+  border:none;
+  border-radius:6px 0 0 6px;
+  outline:none;
+}
+
+.subscribe-box button{
+  width:30%;
+  border:none;
+  background:#00eaff;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:0 6px 6px 0;
+  transition:.3s;
+}
+
+.subscribe-box button:hover{
+  background:#00cbe0;
+}
+
+/* COPYRIGHT */
+.footer-bottom{
+  text-align:center;
+  padding-top:20px;
+  margin-top:30px;
+  border-top:1px solid #1e293b;
+  opacity:0.7;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  footer{
+    text-align:center;
+  }
+  .social-icons{
+    justify-content:center;
+  }
+  .subscribe-box{
+    flex-direction:column;
+  }
+  .subscribe-box input{
+    width:100%;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+  .subscribe-box button{
+    width:100%;
+    border-radius:6px;
+  }
+}
+
+</style>
+
+
+<footer>
+  <div class="footer-container">
+
+    <!-- LEFT SIDE -->
+    <div class="footer-left">
+      <img src="Screenshot (7) (1) (1).webp" alt="Company Logo">
+      <p>Leading the future of EV technology with advanced, sustainable and powerful electric mobility.</p>
+
+      <div class="social-icons">
+        <a href="4041.html"><img src="facebook.webp" alt="Facebook"></a>
+        <a href="4041.html"><img src="twitter-logo.webp" alt="Twitter"></a>
+        <a href="4041.html"><img src="linkedin.webp" alt="Linkdn"></a>
+        <a href="4041.html"><img src="instagram.webp" alt="Instagram"></a>
+      </div>
+    </div>
+
+    <!-- CENTER LINKS -->
+    <div class="footer-links">
+  <h3>Quick Links</h3>
+
+  <ul>
+    <a href="Home2.html">Home</a>
+    <a href="buy a car.html">Buy a Car</a>
+    <a href="carrier.html">Careers</a>
+    <a href="manufacuring.html">Manufacturing</a
+    <a href="charging.html">Charging</a>
+    <a href="support.html">Support</a>
+    <a href="contact1.html">Contact</a>
+    <a href="signup1.html">Signup</a>
+  </ul>
+</div>
+    <!-- RIGHT CONTACT -->
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>📍 Bengaluru, Karnataka</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ support@stacklyev.com</p>
+
+      <!-- SUBSCRIBE -->
+      <div class="subscribe-box">
+        <input type="email" placeholder="Enter your email">
+        <button onclick="window.location.href='404.html'">Join</button>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">© 2025 Stackly EV. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= FOOTER END ================= -->
